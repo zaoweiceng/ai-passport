@@ -99,6 +99,14 @@ run_static_checks() {
             tests/test_key_guard.c -o "${test_dir}/test_key_guard"
         "${test_dir}/test_key_guard"
     fi
+    # Dashboard application core: protocol, JSON, config model, metrics, state machines.
+    if [[ -f tests/test_dash_core.c ]]; then
+        "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+            tests/test_dash_core.c main/dash_protocol.c main/dash_json.c \
+            main/dash_menu.c main/dash_model.c main/dash_state.c -lm \
+            -o "${test_dir}/test_dash_core"
+        "${test_dir}/test_dash_core"
+    fi
     "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Icomponents/bsp/src \
         tests/test_bsp_display_rounding.c components/bsp/src/bsp_display_rounding.c \
         -o "${test_dir}/test_bsp_display_rounding"

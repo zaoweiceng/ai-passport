@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "dark-glass",
+      "name": "深空玻璃",
+      "tokens": {
+        "bg": "#0B1220",
+        "card": "#16233A",
+        "text": "#EAF2FF",
+        "muted": "#8AA0BE",
+        "accent": "#38BDF8",
+        "radius": 16,
+        "border": 0,
+        "cardAlpha": 88
+      }
+    },
+    {
+      "id": "light-minimal",
+      "name": "极简白",
+      "tokens": {
+        "bg": "#F2F5F9",
+        "card": "#FFFFFF",
+        "text": "#16202C",
+        "muted": "#66768C",
+        "accent": "#2F6FED",
+        "radius": 12,
+        "border": 0,
+        "cardAlpha": 100
+      }
+    },
+    {
+      "id": "neon",
+      "name": "霓虹赛博",
+      "tokens": {
+        "bg": "#07060F",
+        "card": "#161030",
+        "text": "#F4EEFF",
+        "muted": "#9B8CC4",
+        "accent": "#FF3DBE",
+        "radius": 14,
+        "border": 0,
+        "cardAlpha": 84
+      }
+    },
+    {
+      "id": "retro-lcd",
+      "name": "复古终端",
+      "tokens": {
+        "bg": "#06130C",
+        "card": "#0C2416",
+        "text": "#9CFFB0",
+        "muted": "#4F9C66",
+        "accent": "#39FF88",
+        "radius": 6,
+        "border": 0,
+        "cardAlpha": 100
+      }
+    }
+  ],
+  "palette": [
+    "#38BDF8",
+    "#22C55E",
+    "#F59E0B",
+    "#F43F5E",
+    "#A78BFA",
+    "#2DD4BF",
+    "#FB7185",
+    "#EAB308",
+    "#60A5FA",
+    "#F97316"
+  ]
+}

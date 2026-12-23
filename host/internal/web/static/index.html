@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Passport Dashboard · 副屏配置器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Crect x='8' y='7' width='16' height='18' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">▣</span>
+    <div class="brandtxt"><b>Passport Dashboard</b><small>副屏配置器</small></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button data-tab="design" class="active" role="tab">设计</button>
+    <button data-tab="theme" role="tab">主题样式</button>
+    <button data-tab="pages" role="tab">页面与场景</button>
+    <button data-tab="stickers" role="tab">贴图</button>
+    <button data-tab="device" role="tab">设备与设置</button>
+  </nav>
+  <div class="topstatus">
+    <span id="devPill" class="pill offline"><i></i><span id="devPillText">未连接</span></span>
+    <button id="btnRead" class="btn ghost" title="读取副屏上当前保存的配置">从设备读取</button>
+    <button id="btnApply" class="btn primary" title="把草稿应用到副屏">应用到副屏</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= 设计 ================= -->
+  <section id="tab-design" class="tabpane active">
+    <aside class="panel left">
+      <div class="ph">
+        <h3>添加组件</h3>
+        <span class="sub" id="widgetCount"></span>
+      </div>
+      <div id="palette" class="palette"></div>
+
+      <div class="ph"><h3>当前页图层</h3><span class="sub">上层在前</span></div>
+      <ul id="layers" class="layers"></ul>
+      <p class="tip">提示：组件最多 16 个/页，总数 32 个；文字类组件总量受 5120 字节配置上限约束。</p>
+    </aside>
+
+    <section class="stagewrap">
+      <div class="stagebar">
+        <div class="pagetabs" id="pageTabs"></div>
+        <div class="stagebar-right">
+          <button class="btn small ghost" id="btnOrient" title="点击顺时针旋转屏幕方向。只切换画布方向，组件保持正向与原尺寸，超出 3px 安全区的会自动收回画布内">方向：竖屏 0°</button>
+          <label class="snapToggle" title="拖拽或缩放组件时自动吸附到屏幕与其他组件的边缘和中线（按住 Alt 临时关闭）"><input type="checkbox" id="snapToggle" checked> 自动吸附</label>
+          <span id="dataBadge" class="badge sim">模拟数据</span>
+          <div class="zoom">
+            <button id="zoomOut" title="缩小预览">−</button>
+            <span id="zoomLabel">1.6×</span>
+            <button id="zoomIn" title="放大预览">+</button>
+            <button id="zoomFit" class="txtbtn" title="适应窗口">适应</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deviceWrap">
+        <div class="deviceFrame">
+          <div class="screenOuter" id="screenOuter">
+            <div id="stage" class="stage" tabindex="0" aria-label="副屏预览画布"></div>
+          </div>
+          <div class="deviceChin"><span>PASSPORT</span><span id="chinSize">240 × 320</span></div>
+        </div>
+      </div>
+
+      <div class="stagefoot">
+        <div class="hashline">
+          <span id="hashLine" class="hash">—</span>
+          <span id="metaLine" class="meta"></span>
+        </div>
+        <div class="hint">画布四周预留 3px 安全边距 · 右上角「方向」可切换竖屏/横屏（只切换画布，组件保持正向与原尺寸）· 拖拽移动 · 自动吸附对齐（按住 Alt 临时关闭）· 四角手柄缩放 · 顶部圆柄旋转 · 方向键微调（Shift ×10）· Delete 删除 · Ctrl+D 复制</div>
+      </div>
+    </section>
+
+    <aside class="panel right" id="props"></aside>
+  </section>
+
+  <!-- ================= 主题样式 ================= -->
+  <section id="tab-theme" class="tabpane">
+    <div class="pane-col">
+      <div class="card">
+        <div class="ph"><h3>仪表盘名称</h3></div>
+        <input id="cfgName" class="input" maxlength="24" placeholder="我的仪表盘">
+      </div>
+      <div class="card">
+        <div class="ph"><h3>内置主题</h3><span class="sub">点击切换，主题决定配色、圆角与卡片透明度</span></div>
+        <div id="themeCards" class="themeCards"></div>
+      </div>
+      <div class="card">
+        <div class="ph">
+          <h3>覆盖主题样式（tokens）</h3>
+          <button id="tokensReset" class="btn ghost small">恢复主题默认</button>
+        </div>
+        <div class="tokgrid">
+          <div class="tokrow"><label>背景色 bg</label><span class="colwrap"><input type="color" id="tokBg"><input class="input mono" id="tokBgHex" maxlength="7" placeholder="继承"></span><button class="lnk" data-cleartok="bg">清除覆盖</button></div>
+          <div class="tokrow"><label>卡片色 card</label><span class="colwrap"><input type="color" id="tokCard"><input class="input mono" id="tokCardHex" maxlength="7" placeholder="继承"></span><button class="lnk" data-cleartok="card">清除覆盖</button></div>
+          <div class="tokrow"><label>文字色 text</label><span class="colwrap"><input type="color" id="tokText"><input class="input mono" id="tokTextHex" maxlength="7" placeholder="继承"></span><button class="lnk" data-cleartok="text">清除覆盖</button></div>
+          <div class="tokrow"><label>次要色 muted</label><span class="colwrap"><input type="color" id="tokMuted"><input class="input mono" id="tokMutedHex" maxlength="7" placeholder="继承"></span><button class="lnk" data-cleartok="muted">清除覆盖</button></div>
+          <div class="tokrow"><label>强调色 accent</label><span class="colwrap"><input type="color" id="tokAccent"><input class="input mono" id="tokAccentHex" maxlength="7" placeholder="继承"></span><button class="lnk" data-cleartok="accent">清除覆盖</button></div>
+          <div class="tokrow"><label>圆角 radius</label><span class="colwrap"><input type="range" id="tokRadius" min="0" max="32" step="1"><span class="rngval" id="tokRadiusVal">继承</span></span><button class="lnk" data-cleartok="radius">清除覆盖</button></div>
+          <div class="tokrow"><label>边框 border</label><span class="colwrap"><input type="range" id="tokBorder" min="0" max="1" step="1"><span class="rngval" id="tokBorderVal">继承</span></span><button class="lnk" data-cleartok="border">清除覆盖</button></div>
+          <div class="tokrow"><label>卡片不透明度 cardAlpha</label><span class="colwrap"><input type="range" id="tokAlpha" min="0" max="100" step="1"><span class="rngval" id="tokAlphaVal">继承</span></span><button class="lnk" data-cleartok="cardAlpha">清除覆盖</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ph"><h3>调色板</h3><span class="sub" id="palHint">点击色块：设置选中组件的强调色/文字色；未选中时设置全局强调色</span></div>
+        <div id="paletteColors" class="swatches"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 页面与场景 ================= -->
+  <section id="tab-pages" class="tabpane">
+    <div class="pane-col two">
+      <div class="col">
+        <div class="card">
+          <div class="ph"><h3>页面</h3><button id="btnAddPage" class="btn small primary">新增页面</button></div>
+          <div id="pageList" class="pagelist"></div>
+          <p class="tip">最多 8 页。每页在副屏上显示自己的标题（顶部中间），底部圆点表示当前页。</p>
+        </div>
+        <div class="card">
+          <div class="ph"><h3>轮播与息屏</h3><span class="sub">保存在配置中，随配置下发设备</span></div>
+          <div class="formgrid">
+            <label>自动轮播间隔（秒，0=不自动翻页，最大 600）<input type="number" id="setRotate" class="input" min="0" max="600" step="1"></label>
+            <label>手动翻页后暂停自动轮播（秒，最大 600）<input type="number" id="setManualPause" class="input" min="0" max="600" step="1"></label>
+            <label>无操作降亮时间（秒，0=不降亮）<input type="number" id="setDim" class="input" min="0" max="3600" step="1"></label>
+            <label>无数据自动息屏（秒，0=不息屏）<input type="number" id="setOff" class="input" min="0" max="3600" step="1"></label>
+            <label class="chk"><input type="checkbox" id="setWake"> 有新数据时自动唤醒屏幕</label>
+            <label class="chk"><input type="checkbox" id="setChrome"> 显示顶部状态栏与底部页码点</label>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <div class="ph">
+            <h3>场景规则</h3>
+            <span class="sub">条件满足时由主机立即切换页面；优先级：手动 &gt; 主机指令 &gt; 场景规则 &gt; 定时轮播</span>
+          </div>
+          <div id="ruleList" class="rulelist"></div>
+          <div class="row gap">
+            <button id="btnAddRule" class="btn small">新增规则</button>
+            <button id="btnSaveRules" class="btn small primary">保存规则</button>
+          </div>
+          <p class="tip">规则由主机持续评估（每秒），新命中的规则需连续稳定约 1.2 秒才切换页面，避免频繁抖动；保持时间（HoldSec）内不会被其它规则抢走。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 贴图 ================= -->
+  <section id="tab-stickers" class="tabpane">
+    <div class="pane-col">
+      <div class="card">
+        <div class="ph"><h3>上传贴图</h3><span class="sub">PNG/JPEG/GIF，自动缩放到最大 160px；8 个设备槽位（每槽 64KB）</span></div>
+        <div class="drop" id="dropZone">
+          <input type="file" id="fileInput" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+          <p><b>点击选择图片</b>，或把图片拖到这里</p>
+          <p class="sub">带透明通道的图片会使用 RGB565A8（3 字节/像素），最大尺寸会相应缩小。</p>
+        </div>
+        <div class="row gap wrap" id="uploadOpts">
+          <label class="inline">贴图 ID（可留空自动生成）<input id="assetIdInput" class="input mono" maxlength="11" placeholder="自动"></label>
+          <label class="inline">最大边长
+            <select id="assetMaxDim" class="input">
+              <option value="160">160 px（最大）</option>
+              <option value="128">128 px</option>
+              <option value="96">96 px</option>
+              <option value="64">64 px</option>
+            </select>
+          </label>
+          <label class="chk"><input type="checkbox" id="assetPush" checked> 连接设备时立即上传到副屏</label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ph"><h3>主机素材库</h3><span class="sub" id="assetCount"></span></div>
+        <div id="assetList" class="assetlist"></div>
+      </div>
+      <div class="card">
+        <div class="ph"><h3>副屏已存贴图</h3><span class="sub">设备返回的贴图槽位信息</span></div>
+        <div id="deviceAssetList" class="assetlist small"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 设备与设置 ================= -->
+  <section id="tab-device" class="tabpane">
+    <div class="pane-col two">
+      <div class="col">
+        <div class="card">
+          <div class="ph"><h3>连接</h3><span class="sub" id="storeDir"></span></div>
+          <div id="devInfo" class="kv"></div>
+          <div class="row gap">
+            <button id="btnPing" class="btn small">Ping 延迟</button>
+            <button id="btnRefreshPorts" class="btn small ghost">刷新串口</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ph"><h3>主机设置</h3></div>
+          <div class="formgrid">
+            <label>USB 串口
+              <select id="setPort" class="input"></select>
+            </label>
+            <label class="chk"><input type="checkbox" id="setBle"> 启用蓝牙（BLE）连接</label>
+            <label>刷新间隔（秒，0.1 ~ 5，默认 1）
+              <span class="colwrap"><input type="range" id="setHz" min="0.1" max="5" step="0.1"><span class="rngval" id="setHzVal">1.0 秒</span></span>
+            </label>
+          </div>
+          <div class="row gap"><button id="btnSaveSettings" class="btn small primary">保存设置</button><span class="sub">刷新间隔立即生效；修改串口/蓝牙后会断开并按新设置重连</span></div>
+          <p class="tip">自动模式优先 USB（VID 303A / PID 1001），未发现时尝试蓝牙扫描 <code>Passport-Dash</code>。手机请在同一 Wi-Fi 下访问电脑后端页面。</p>
+        </div>
+        <div class="card">
+          <div class="ph"><h3>控制副屏</h3></div>
+          <div class="row gap wrap">
+            <span class="sub">切换页面：</span>
+            <span id="pageSwitch" class="row gap"></span>
+          </div>
+          <p class="tip">按键优先级最高：设备上按 UP/DOWN 手动翻页后，主机场景与定时轮播会在暂停时间后恢复。</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <div class="ph"><h3>实时指标</h3><span class="sub" id="liveTs"></span></div>
+          <div id="metricTable" class="kv dense"></div>
+        </div>
+        <div class="card">
+          <div class="ph"><h3>设备状态</h3></div>
+          <div id="devStatus" class="kv dense"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

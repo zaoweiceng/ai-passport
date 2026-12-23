@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "name": "默认仪表盘",
+  "theme": "dark-glass",
+  "settings": {
+    "rotateSec": 0,
+    "manualPauseSec": 20,
+    "dimSec": 30,
+    "offSec": 60,
+    "wakeOnData": true,
+    "chrome": true
+  },
+  "pages": [
+    {
+      "id": "overview",
+      "title": "系统总览",
+      "widgets": [
+        {"id": "w1", "type": "gauge", "x": 12, "y": 36, "w": 102, "h": 102, "rot": 0, "z": 0, "metric": "cpu.pct", "label": "CPU", "unit": "%", "min": 0, "max": 100, "style": {"accent": "#38BDF8", "variant": "ring", "size": "md", "bg": "card"}},
+        {"id": "w2", "type": "gauge", "x": 126, "y": 36, "w": 102, "h": 102, "rot": 0, "z": 0, "metric": "mem.pct", "label": "内存", "unit": "%", "min": 0, "max": 100, "style": {"accent": "#22C55E", "variant": "ring", "size": "md", "bg": "card"}},
+        {"id": "w3", "type": "stat", "x": 12, "y": 146, "w": 216, "h": 64, "rot": 0, "z": 0, "metric": "gpu.pct", "label": "GPU 占用", "unit": "%", "style": {"accent": "#F59E0B", "size": "lg", "bg": "card", "align": "left"}},
+        {"id": "w4", "type": "bar", "x": 12, "y": 218, "w": 216, "h": 42, "rot": 0, "z": 0, "metric": "gpu.mem.pct", "label": "显存", "unit": "%", "min": 0, "max": 100, "style": {"accent": "#F59E0B", "variant": "smooth", "size": "sm", "bg": "card"}}
+      ]
+    },
+    {
+      "id": "perf",
+      "title": "性能监控",
+      "widgets": [
+        {"id": "p1", "type": "bar", "x": 12, "y": 36, "w": 216, "h": 40, "rot": 0, "z": 0, "metric": "cpu.pct", "label": "CPU 占用", "unit": "%", "min": 0, "max": 100, "style": {"accent": "#38BDF8", "variant": "smooth", "size": "sm", "bg": "card"}},
+        {"id": "p2", "type": "bar", "x": 12, "y": 80, "w": 216, "h": 40, "rot": 0, "z": 0, "metric": "mem.pct", "label": "内存占用", "unit": "%", "min": 0, "max": 100, "style": {"accent": "#22C55E", "variant": "smooth", "size": "sm", "bg": "card"}},
+        {"id": "p3", "type": "bar", "x": 12, "y": 124, "w": 216, "h": 40, "rot": 0, "z": 0, "metric": "gpu.pct", "label": "GPU 占用", "unit": "%", "min": 0, "max": 100, "style": {"accent": "#F59E0B", "variant": "smooth", "size": "sm", "bg": "card"}},
+        {"id": "p4", "type": "spark", "x": 12, "y": 170, "w": 216, "h": 78, "rot": 0, "z": 0, "metric": "cpu.pct", "label": "CPU 趋势", "unit": "%", "min": 0, "max": 100, "style": {"accent": "#38BDF8", "variant": "line", "size": "sm", "bg": "card"}},
+        {"id": "p5", "type": "stat", "x": 12, "y": 254, "w": 216, "h": 44, "rot": 0, "z": 0, "metric": "disk.free_gb", "label": "磁盘剩余", "unit": "GB", "style": {"accent": "#A78BFA", "size": "md", "bg": "card", "align": "left"}}
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "使用指引",
+      "widgets": [
+        {"id": "g1", "type": "text", "x": 12, "y": 38, "w": 216, "h": 34, "rot": 0, "z": 0, "text": "连接电脑，开始使用", "style": {"size": "lg", "color": "#EAF2FF", "align": "center", "bg": "none"}},
+        {"id": "g2", "type": "text", "x": 12, "y": 84, "w": 216, "h": 78, "rot": 0, "z": 0, "text": "1. 数据线或蓝牙连接电脑\n2. 运行电脑后端\n3. 浏览器打开 127.0.0.1:8765", "style": {"size": "sm", "color": "#C9D8EE", "align": "left", "bg": "none"}},
+        {"id": "g2b", "type": "text", "x": 12, "y": 170, "w": 216, "h": 34, "rot": 0, "z": 0, "text": "4. 拖拽编辑布局，预览后应用到副屏", "style": {"size": "sm", "color": "#C9D8EE", "align": "left", "bg": "none"}},
+        {"id": "g3", "type": "text", "x": 12, "y": 222, "w": 216, "h": 64, "rot": 0, "z": 0, "text": "蓝牙名称：Passport-Dash\nUP/DOWN 翻页 · OK 调亮度 · 长按息屏", "style": {"size": "sm", "color": "#8AA0BE", "align": "left", "bg": "none"}}
+      ]
+    }
+  ]
+}

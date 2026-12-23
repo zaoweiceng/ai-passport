@@ -82,5 +82,15 @@ int main(void) {
     lv_event_t ev = { .target = &display, .area = &area };
     rounded_flush_event(&ev);
     assert(pixels[0] == 0 && pixels[BSP_LCD_W - 1] == 0 && pixels[BSP_LCD_W / 2] == 0xffff);
+    // Landscape: the mask must use the logical 320x240 resolution after rotation.
+    uint16_t wide[BSP_LCD_H] = {0};
+    for (int x = 0; x < BSP_LCD_H; ++x) wide[x] = 0xffff;
+    display.hor_res = BSP_LCD_H;
+    display.ver_res = BSP_LCD_W;
+    display.buffer = (lv_draw_buf_t){ .data = (uint8_t *)wide, .header.stride = sizeof(wide) };
+    lv_area_t land = { .x1 = 0, .y1 = 0, .x2 = BSP_LCD_H - 1, .y2 = 0 };
+    lv_event_t lev = { .target = &display, .area = &land };
+    rounded_flush_event(&lev);
+    assert(wide[0] == 0 && wide[BSP_LCD_H - 1] == 0 && wide[BSP_LCD_H / 2] == 0xffff);
     puts("BSP LVGL initialization tests: PASS");
 }
