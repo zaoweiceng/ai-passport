@@ -13,7 +13,7 @@ Passport Dashboard is the application on this branch. It turns the FoloToy AI Pa
 ## Highlights
 
 - **No mirroring** — the screen shows exactly the widgets, layout, theme and data bindings you configure.
-- **Free canvas editor** — drag, resize, rotate, layer, duplicate and delete every widget in the browser; snap guides keep edges and centers aligned, page tabs add and remove pages (up to 8), and desktop and phone browsers both work.
+- **Free canvas editor** — drag, resize, rotate, layer, duplicate and delete every widget in the browser; snap guides keep edges and centers aligned, page tabs add and remove pages (up to 8 pages, 16 widgets per page, 32 total), and desktop and phone browsers both work.
 - **Themes and overrides** — four built-in themes, per-config token overrides, a palette, and per-widget style variants.
 - **Stickers** — upload PNG/JPEG/GIF images; the host converts them for the device and pushes them automatically before applying a configuration.
 - **Preview then apply** — the draft is saved separately; the applied configuration is identified by a content hash and the device echoes it after accepting the configuration.
@@ -58,7 +58,7 @@ Connect the Passport with a data-capable USB cable (or use Bluetooth), open the 
 ## Validation
 
 ```bash
-./tools/validate.sh --static     # repository checks + host tests (C and Go)
+./tools/validate.sh --static     # repository checks + host tests (C and Python)
 cd host && go test ./...         # host backend unit tests
 ./tools/validate.sh --firmware   # clean firmware build + merged image verification
 ```
