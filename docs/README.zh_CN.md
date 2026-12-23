@@ -10,7 +10,7 @@
 
 Passport Dashboard 把 FoloToy AI Passport 变成电脑或手机的可配置副屏。固件根据声明式 JSON 配置渲染页面上的实时指标、文字与贴图；Go 主机端负责采集指标、通过 USB 或蓝牙连接设备，并提供浏览器配置器。
 
-- **应用概览与快速开始**：[根目录 README](../README.zh_CN.md)
+- **应用概览与快速开始**：[根目录 README](../README.md)
 - **功能、配置模型、通信协议、主机架构与 HTTP API**：[dashboard.zh_CN.md](dashboard.zh_CN.md)
 - **字体来源、许可证与重新生成**：[assets/fonts/README.zh_CN.md](../assets/fonts/README.zh_CN.md)
 - **校验入口**：`./tools/validate.sh --static` 与 `./tools/validate.sh --firmware`
