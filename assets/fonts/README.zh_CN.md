@@ -29,6 +29,6 @@ Noto Sans SC 采用 SIL Open Font License 1.1 授权，允许再分发并嵌入�
 依赖：Node.js 与 `lv_font_conv@1.5.3`（脚本会在 `DEFAULT_JS` 指向的位置、环境变量 `LV_FONT_CONV_JS` 指定的路径或默认位置附近查找 `lv_font_conv.js`）。生成的 `.c` 文件需要提交，因为固件构建过程不运行 Node.js。
 
 - 24 px 字体需要 `CONFIG_LV_FONT_FMT_TXT_LARGE=y`（其位图索引超过 20 位），该配置已写入 `sdkconfig.defaults`。
-- 字体编译进固件镜像：当前构建约 4.5 MiB，7 MiB 的 factory 分区还剩 36% 空间。
+- 字体编译进固件镜像：当前合并镜像约 4.9 MB，在 7 MiB 的 factory 分区内仍有余量。
 - 在 `main/` 中新增中文显示文案后需要重新生成字体；`python3 tools/check_glyphs.py` 会在显示文案用到内置字体缺失的字符时报错。
 - `main/dash_ui.c` 按控件选择字体：标签用 12 px，数值按控件尺寸与高度选用 12/16/24/40 px，状态栏用 12 px。

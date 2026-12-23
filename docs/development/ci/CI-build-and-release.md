@@ -25,8 +25,7 @@ make sure the release title shows both.
 
 - **Tag naming convention**: name tags as `v<version>-<app-name>` in
   lowercase-kebab-case, e.g. `v0.1.0-voice-keychain`, `v1.0.0-pocket-pomodoro`.
-  The `<app-name>` is the application this release builds (see the
-  repository-relative `docs/reference/<username>/<app-name>/` archive naming).
+  The `<app-name>` is the application this release builds.
   A tag that only says a version is ambiguous when several apps share the tree.
 - **After the release is published, confirm the release title.** The workflow
   sets the title to the tag name, so a correctly-named tag already reads
@@ -80,8 +79,3 @@ Write the release notes in English (and a Simplified Chinese version where the
 project is bilingual) and link them from the GitHub/GitLab release. Derive the
 user-visible summary from the release-preparation changelog so the two remain
 consistent.
-
-## Related documents
-
-- Firmware publishing to the community: [publish-to-community.md](../release/publish-to-community.md)
-- Post-release follow-up: [project-completion.md](../release/project-completion.md)

@@ -29,6 +29,6 @@ Noto Sans SC is distributed under the SIL Open Font License 1.1, which allows re
 Requirements: Node.js, `lv_font_conv@1.5.3` (the script looks for `lv_font_conv.js` at `DEFAULT_JS` or the path in the `LV_FONT_CONV_JS` environment variable, or next to the default location). The generated `.c` files are committed because the firmware build does not run Node.js.
 
 - The 24 px font needs `CONFIG_LV_FONT_FMT_TXT_LARGE=y` because its glyph bitmap index exceeds 20 bits; the setting is already present in `sdkconfig.defaults`.
-- The fonts are compiled into the firmware image: the default build is about 4.5 MiB with 36% of the 7 MiB factory partition free.
+- The fonts are compiled into the firmware image; the default merged image is about 4.9 MB, leaving ample room in the 7 MiB factory partition.
 - Regenerate the fonts whenever new Chinese display strings are added to `main/`; `python3 tools/check_glyphs.py` fails when a display string uses a character missing from the bundled fonts.
 - Display strings in `main/dash_ui.c` pick fonts per widget: labels use 12 px, values use 12/16/24/40 depending on widget size and height, and the status bar uses 12 px.

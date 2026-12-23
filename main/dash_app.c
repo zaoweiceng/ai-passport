@@ -687,13 +687,6 @@ void dash_app_tick(void)
         send_evt_page(new_page, "auto");
         dash_store_save_u8("page", new_page);
     }
-    static uint32_t hb;
-    if (++hb % 125u == 0u) {
-        ESP_LOGI("dash_hb", "app t=%lu heap=%u page=%u batt=%d/%d usb=%ld ble=%d scr=%d",
-                 (unsigned long)(now_ms() / 1000), (unsigned)esp_get_free_heap_size(),
-                 (unsigned)s_page, (int)s_battery_pct, (int)s_battery_mv, (long)usb_age,
-                 (int)ble_conn_now, (int)screen_on);
-    }
 }
 
 // --- protocol task ----------------------------------------------------------

@@ -43,8 +43,7 @@
 同时带版本与应用名的名字，并确保 Release 标题两者都显示。
 
 - **Tag 命名约定**：按 `v<版本>-<应用名>` 小写连字符命名，例如 `v0.1.0-voice-keychain`、
-  `v1.0.0-pocket-pomodoro`。`<应用名>` 是该 Release 构建的应用（见
-  相对仓库根目录的 `docs/reference/<username>/<app-name>/` 档案命名）。多应用共享同一棵树时，只写版本号的 tag 会有歧义。
+  `v1.0.0-pocket-pomodoro`。`<应用名>` 是该 Release 构建的应用。多应用共享同一棵树时，只写版本号的 tag 会有歧义。
 - **发布成功后，核对 Release 标题**：workflow 会把标题设为 tag 名，因此命名正确的 tag 本身就显示成
   `v0.1.0-voice-keychain`。若 tag 没带应用名，或标题一眼看不出是哪个应用，就编辑该 Release
   （GitHub：`Edit release`；GitLab：编辑 tag），让标题为 `<版本> <应用名>`，例如 `v0.1.0 Voice

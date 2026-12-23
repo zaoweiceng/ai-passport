@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FONT_SRC = ROOT / "assets" / "fonts" / "src" / "NotoSansSC-Regular.otf"
 OUT_DIR = ROOT / "main" / "fonts"
-DEFAULT_JS = Path("D:/tools/fonttools/node_modules/lv_font_conv/lv_font_conv.js")
+DEFAULT_JS = ROOT / "node_modules" / "lv_font_conv" / "lv_font_conv.js"
 
 EXTRA_SYMBOLS = "\u00b0\u00b7\u00d7\u2014\u2026\u2191\u2193\u00b1"
 

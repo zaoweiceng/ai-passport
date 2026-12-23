@@ -137,30 +137,27 @@ these debug bundles; runner-local archives disappear when the runner is removed.
 Any additional retention/upload policy needs an explicit content and access review.
 No build/archive command flashes a device.
 
-The static gate also compiles the actual BSP and demo implementations against
-small platform stubs. These fault-injection tests cover task handoff and stop
-retries, recording failures, Wi-Fi/BLE startup rollback, button allocation and
-ADC failures, LVGL initialization locking/retry, and codec open/sleep/wake
-recovery. They need only a host C compiler and Python, not ESP-IDF or downloaded
-Managed Components. They do not establish real timing, electrical behavior or
-device compatibility; the firmware gate compiles against the pinned dependencies.
+The static gate also compiles the actual BSP implementations against small
+platform stubs. These fault-injection tests cover button allocation and ADC
+failures, LVGL initialization locking/retry, battery profile verification and
+codec open/sleep/wake recovery. They need only a host C compiler and Python,
+not ESP-IDF or downloaded Managed Components. They do not establish real
+timing, electrical behavior or device compatibility; the firmware gate
+compiles against the pinned dependencies.
 
-The baseline demo's host tests (`ui_pixel_math`, demo navigation, the demo
-runtime fault-injection tests, and the deep-sleep and key-wake wiring
-contracts) run only while `main/demo.h` exists. A derivative application
-branch that replaces the demo may delete `main/demo.h` and the `demo_*` and
-`ui_pixel*` sources; the static gate then prints `Baseline demo tests:
-SKIPPED`, which must be reported as not run. Remove the demo as a whole: while
-`main/demo.h` remains, every demo test is required. The `key_guard.h` behaviour
-test runs whenever `main/key_guard.h` exists, and the BSP tests always run.
+The dashboard core test (`tests/test_dash_core.c`) covers framing, JSON
+configuration parsing, limits and clamping, the battery/rotation state
+machines and NVS helpers. The `key_guard.h` behaviour test runs whenever
+`main/key_guard.h` exists, and the BSP tests always run.
 
 To run an individual pure-logic test:
 
 ```bash
 cc -std=c11 -Wall -Wextra -Werror -Imain \
-  tests/test_ui_pixel_math.c main/ui_pixel_math.c \
-  -o /tmp/test_ui_pixel_math
-/tmp/test_ui_pixel_math
+  tests/test_dash_core.c main/dash_protocol.c main/dash_json.c \
+  main/dash_menu.c main/dash_model.c main/dash_state.c -lm \
+  -o /tmp/test_dash_core
+/tmp/test_dash_core
 ```
 
 Use the unified validation entry point:

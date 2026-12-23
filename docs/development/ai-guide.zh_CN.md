@@ -84,7 +84,7 @@ Natural-language requirement
 
 ## 5. 素材放置（Material placement）
 
-当开发者通过你提交可复用素材（图片、字库、音频或类似的工程素材）时，默认保存到仓库根目录 [`assets/`](../../assets/README.zh_CN.md)，以便开发及后续复用。将其放入对应的子目录（`assets/images/`、`assets/fonts/`、`assets/music/`），并在 [`assets/` README](../../assets/README.zh_CN.md) 中记录放置路径、命名规则、集成方式与来源/授权。二进制素材不得与 Markdown 文档混放。纯文本应用档案（封面元数据、手册、摘要）放在相对仓库根目录的 `docs/reference/<username>/<app-name>/`，经验条目放在 `docs/reference/<username>/`。这些记录不放入 `assets/`，也不把封面图片提交到档案中。可复用素材仍默认放在 `assets/`，除非开发者明确指定其它位置。
+当开发者通过你提交可复用素材（图片、字库、音频或类似的工程素材）时，默认保存到仓库根目录 [`assets/`](../../assets/README.zh_CN.md)，以便开发及后续复用。将其放入对应的子目录（`assets/images/`、`assets/fonts/`、`assets/music/`），并在 [`assets/` README](../../assets/README.zh_CN.md) 中记录放置路径、命名规则、集成方式与来源/授权。二进制素材不得与 Markdown 文档混放。可复用素材仍默认放在 `assets/`，除非开发者明确指定其它位置。
 
 ## 6. 验收与交付格式
 
@@ -129,8 +129,7 @@ Unverified: 仍需板卡、仪器或用户确认的事项
    `Unverified` 中列出待验证项目。
 
 纯文档等不改变固件的任务，应说明真机测试不适用，不要为满足流程而烧录无关
-固件。邀请真机测试不代表获得 commit、push 或任意可选
-[项目收尾动作](release/project-completion.zh_CN.md)的授权。
+固件。邀请真机测试不代表获得 commit、push 或发布授权。
 
 ## 7. 相关文档
 

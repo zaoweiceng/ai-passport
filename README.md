@@ -13,13 +13,14 @@ Passport Dashboard is the application on this branch. It turns the FoloToy AI Pa
 ## Highlights
 
 - **No mirroring** — the screen shows exactly the widgets, layout, theme and data bindings you configure.
-- **Free canvas editor** — drag, resize, rotate, layer, duplicate and delete every widget in the browser; works on desktop and phone browsers.
+- **Free canvas editor** — drag, resize, rotate, layer, duplicate and delete every widget in the browser; snap guides keep edges and centers aligned, page tabs add and remove pages (up to 8), and desktop and phone browsers both work.
 - **Themes and overrides** — four built-in themes, per-config token overrides, a palette, and per-widget style variants.
 - **Stickers** — upload PNG/JPEG/GIF images; the host converts them for the device and pushes them automatically before applying a configuration.
 - **Preview then apply** — the draft is saved separately; the applied configuration is identified by a content hash and the device echoes it after accepting the configuration.
-- **USB and BLE** — open GATT service without pairing for the first version; the host prefers USB and reconnects automatically.
+- **USB and BLE** — USB Serial/JTAG and a BLE GATT link share one frame protocol, and the host prefers USB then falls back to BLE. The device only advertises during the 2-minute pairing window opened from **Settings → Bluetooth pairing** (hold UP); after the first host connection it remembers the pairing in NVS and reconnects automatically.
 - **Manual and host control** — device keys, host page commands, host-evaluated scene rules and timed rotation, in that priority order.
-- **Power aware** — dims and turns the panel off when no data arrives, wakes on new data or any key, and persists brightness/page/configuration in NVS.
+- **Refresh interval** — the host pushes metrics every 0.1–5 s (default 1 s), configured in the browser under **Device and settings → Host settings**.
+- **Power aware** — dims after 30 s and turns the panel off after 60 s without data or key activity (configurable `dimSec`/`offSec`), wakes on new data or any key, and persists brightness/page/configuration in NVS.
 
 ## Quick start
 
@@ -47,7 +48,6 @@ Connect the Passport with a data-capable USB cable (or use Bluetooth), open the 
 | Document | Content |
 | --- | --- |
 | [docs/dashboard.md](docs/dashboard.md) | Application features, protocol, configuration model, host architecture, HTTP API, build and run |
-| [host/README.md](host/README.md) | Host flags, data directory, web configurator, tests and platform notes |
 | [assets/fonts/README.md](assets/fonts/README.md) | Font source, license, glyph inventory and regeneration |
 | [AGENTS.md](AGENTS.md) | Repository development rules for AI agents |
 | [docs/development/engineering/environment-setup.md](docs/development/engineering/environment-setup.md) | Toolchain setup |

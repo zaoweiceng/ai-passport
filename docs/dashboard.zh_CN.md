@@ -11,7 +11,7 @@ Passport Dashboard 把 FoloToy AI Passport（ESP32-C3、8 MB Flash、240 × 320 
 ## 功能
 
 - **自定义页面**：最多 8 页、每页 16 个控件、总计 32 个控件（配置 JSON 上限仍为 5 KB）；7 种控件：环形/半圆仪表盘（`ring` / `arc`）、进度条（`smooth` / `seg` / `solid`）、大号数值、文本（静态或绑定指标）、趋势图（最近 32 个采样点）、时钟、贴图。
-- **自由画布**：在浏览器编辑器里，任何控件都可以拖拽移动、从四角手柄缩放、用顶部手柄旋转、调整图层顺序、用方向键微调、复制和删除。
+- **自由画布**：在浏览器编辑器里，任何控件都可以拖拽移动、从四角手柄缩放、用顶部手柄旋转、调整图层顺序、用方向键微调、复制和删除；吸附辅助线让控件边缘与中心对齐，画布上方的页面标签可新增或删除页面（最多 8 页）。
 - **样式与主题**：内置 4 套主题（`dark-glass` 深空玻璃、`light-minimal` 极简白、`neon` 霓虹赛博、`retro-lcd` 复古终端）；支持整份配置级 tokens 覆盖（背景、卡片、文字、次要色、强调色、圆角、边框、卡片透明度）、10 色调色板和控件级强调色/文字色/字号/变体/对齐/背景，以及按组件覆盖的背景不透明度（`style.bgAlpha`，0–100，缺省跟随主题 `cardAlpha`）。
 - **先预览再应用**：浏览器用与固件一致的 tokens 和布局规则渲染 240 × 320 高清预览；草稿与已应用配置分开保存，并用 SHA-256 前缀标识当前设备上的配置。
 - **四周 3px 安全边距**：真实屏幕贴边显示观感较差，因此组件被限制在距四边 3px 的区域内（编辑器的拖拽、缩放、属性输入、吸附均按此约束，主机端与固件解析时也会做同样的钳制，旧配置会自动收进安全区）；预览画布上的虚线框即安全区边界，顶栏与页码点不受影响。
@@ -19,7 +19,7 @@ Passport Dashboard 把 FoloToy AI Passport（ESP32-C3、8 MB Flash、240 × 320 
 - **切页控制**：设备按键（UP/DOWN 翻页，OK 单击在 100/60/30 亮度间循环，OK 长按息屏/亮屏）、主机即时切页、主机评估的场景规则，以及固件内的定时轮播；优先级为 手动按键 > 主机指令 > 场景规则 > 定时轮播。
 - **场景规则**：指标条件（`gt`、`gte`、`lt`、`lte`、`eq`、`ne`、`contains`，支持全部满足/任一满足）触发切页；新规则需连续稳定约 1.2 秒才切换，每条规则有保持时间。
 - **贴图**：上传 PNG/JPEG/GIF，由主机转换为 RGB565 或 RGB565A8（最大 160 px、最大 65472 字节），存入 8 槽位、每槽 64 KiB 的 `assets` 分区；浏览器预览使用主机端保存的副本。
-- **省电行为**：电池供电下 60 秒无数据自动息屏但保持连接，新数据或任意按键唤醒；亮度、页码与配置保存在 NVS。
+- **省电行为**：无数据或按键 30 秒后降亮、60 秒后息屏（可通过 `settings.dimSec` / `settings.offSec` 配置）但保持连接，新数据或任意按键唤醒；亮度、页码与配置保存在 NVS。
 
 ## 设备按键
 
@@ -65,7 +65,7 @@ AA 55 | ver(1)=1 | type(1) | seq(1) | len(u16 LE) | payload(len) | crc16(u16 LE)
 JSON 消息的 `t` 字段：`hello`、`ping`/`pong`、`status`、`getstatus`、`getconfig`/`config.current`、`config`/`config.applied`、`page`/`ack`/`evt`、`data`、`getdata`、`asset.begin`、`asset.data`、`asset.end`、`asset.abort`、`asset.clear`、`asset.list`、`nack`。
 
 - 主机下发 `{"t":"config","hash":"<16 位十六进制>","cfg":{...}}`；设备校验、保存后回显 `{"t":"config.applied","ok":true,"hash":"<相同>","page":n,"pages":m}`。hash 为主机规范化 JSON 的 SHA-256 前 8 字节。
-- 主机以 0.2~10 Hz（默认 1 Hz，即 1 秒；网页端设置项为「刷新间隔 0.1~5 秒」）推送 `{"t":"data","ts":ms,"v":{...}}`；设备连接状态下超过 1 秒没收到数据会发送 `{"t":"getdata"}`。
+- 主机按网页端设置的刷新间隔 0.1~5 秒（即 0.2~10 Hz，默认 1 秒）推送 `{"t":"data","ts":ms,"v":{...}}`；设备连接状态下超过 1 秒没收到数据会发送 `{"t":"getdata"}`。
 - 设备事件形如 `{"t":"evt","k":"page","page":n,"src":"key|host|auto|config"}`、`{"t":"evt","k":"brightness","value":n}`、`{"t":"evt","k":"screen","on":true}`。
 - 贴图：`asset.begin` 携带 `{id,w,h,fmt,size}`（fmt 0 为 RGB565，1 为 RGB565A8），`asset.data` 每次 4096 字节，`asset.end` 携带 `{id,crc}`（CRC32 十六进制），设备回显相同 CRC；整张位图不超过 65472 字节。
 
@@ -84,7 +84,7 @@ JSON 消息的 `t` 字段：`hello`、`ping`/`pong`、`status`、`getstatus`、`
 
 ## 主机后端
 
-`host/` 是 Go 模块（`passport-dash`），编译为内嵌网页资源的单个可执行文件。
+`host/` 是 Go 模块（`passport-dash`），编译为内嵌网页资源的单个可执行文件。运行数据保存在用户数据目录（`state.json` 与 `assets/` 下的贴图预览）：Windows 为 `%AppData%\passport-dash`，macOS 为 `~/Library/Application Support/passport-dash`；可用 `--dir` 指定。
 
 | 包 | 职责 |
 | --- | --- |
@@ -146,7 +146,7 @@ go build -o passport-dash ./cmd/passport-dash
 
 ## 验证
 
-- `./tools/validate.sh --static`：仓库检查、字形覆盖、C 主机测试（`tests/test_dash_core.c` 及 BSP/基线测试）和 Python 工具测试。
+- `./tools/validate.sh --static`：仓库检查、字形覆盖、C 主机测试（`tests/test_dash_core.c` 及 BSP 测试）和 Python 工具测试。
 - `cd host && go test ./...`：主机单元测试，覆盖协议帧、配置模型、设备消息构造、场景规则、图片转换、存储和 HTTP 接口。
 - `./tools/validate.sh --firmware` 或 `./tools/validate.sh --all`：干净构建固件、合并镜像并校验分区布局。烧录需要明确确认，详见任务或合并请求中的交付说明。
 

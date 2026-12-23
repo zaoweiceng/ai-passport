@@ -11,7 +11,7 @@ The device never mirrors a desktop. Every pixel comes from a declarative configu
 ## Features
 
 - **Custom pages** — up to 8 pages, 16 widgets per page and 32 widgets in total (config JSON stays capped at 5 KB); 7 widget types: radial gauge (`ring` / `arc`), progress bar (`smooth` / `seg` / `solid`), large numeric stat, text (static or metric-bound), sparkline (last 32 samples), clock, and sticker image.
-- **Free canvas** — every widget can be dragged, resized from its four corner handles, rotated with the top handle, reordered by layer, nudged with the keyboard, duplicated and deleted in the browser editor.
+- **Free canvas** — every widget can be dragged, resized from its four corner handles, rotated with the top handle, reordered by layer, nudged with the keyboard, duplicated and deleted in the browser editor; snap guides align widget edges and centers with each other and with the 3 px safe area, and the page tabs above the canvas add or remove pages (up to 8).
 - **Styles and themes** — 4 built-in themes (`dark-glass`, `light-minimal`, `neon`, `retro-lcd`), per-config token overrides (background, card, text, muted, accent, radius, border, card alpha), a 10-colour palette, and per-widget accent/colour/size/variant/alignment/background, and a per-widget background opacity override (`style.bgAlpha`, 0–100; omitted = inherit theme `cardAlpha`).
 - **Preview before apply** — the browser renders a pixel-accurate 240 × 320 preview using the same tokens and layout rules as the firmware. The draft is saved separately from the applied configuration, and a SHA-256 prefix identifies what is currently on the device.
 - **3 px safe margin** — content touching the real LCD edge looks rough, so every widget is kept inside a 3 px inset on all four sides. Dragging, resizing, property inputs and snapping all respect it, and the host and firmware clamp the same area when normalizing/parsing configs so older configs are pulled back in automatically. The dashed frame in the preview marks the safe area; the status bar and page dots are unaffected.
@@ -19,7 +19,7 @@ The device never mirrors a desktop. Every pixel comes from a declarative configu
 - **Page control** — device keys (UP/DOWN rotate pages, OK click cycles brightness 100/60/30, OK long press toggles the screen), host page commands, scene rules evaluated by the host, and timed rotation in the firmware. Priority: manual key > host command > scene rule > timed rotation.
 - **Scene rules** — metric conditions (`gt`, `gte`, `lt`, `lte`, `eq`, `ne`, `contains`, all/any) switch to a page; a new rule must hold for about 1.2 s before it switches, and each rule has a hold time.
 - **Stickers** — PNG/JPEG/GIF uploads are converted on the host to RGB565 or RGB565A8 (max 160 px, max 65472 bytes), stored in an 8-slot, 64 KiB-per-slot `assets` partition and previewed in the browser from the host copy.
-- **Power behaviour** — 60 s without data turns the panel off while the link stays alive; new data or any key wakes it. Brightness, page and configuration persist in NVS.
+- **Power behaviour** — the panel dims after 30 s and turns off after 60 s without data or key activity (configurable through `settings.dimSec` and `settings.offSec`) while the link stays alive; new data or any key wakes it. Brightness, page and configuration persist in NVS.
 
 ## Device controls
 
@@ -65,7 +65,7 @@ AA 55 | ver(1)=1 | type(1) | seq(1) | len(u16 LE) | payload(len) | crc16(u16 LE)
 Messages (JSON `t` field): `hello`, `ping`/`pong`, `status`, `getstatus`, `getconfig`/`config.current`, `config`/`config.applied`, `page`/`ack`/`evt`, `data`, `getdata`, `asset.begin`, `asset.data`, `asset.end`, `asset.abort`, `asset.clear`, `asset.list`, `nack`.
 
 - The host sends `{"t":"config","hash":"<16 hex>","cfg":{...}}`; the device validates, stores and echoes `{"t":"config.applied","ok":true,"hash":"<same>","page":n,"pages":m}`. The hash is the first 8 bytes of SHA-256 over the canonical JSON produced by the host.
-- The host pushes `{"t":"data","ts":ms,"v":{...}}` at 0.2–10 Hz (default 2 Hz). If the device sees no data for more than one second while connected it sends `{"t":"getdata"}`.
+- The host pushes `{"t":"data","ts":ms,"v":{...}}` at the configured refresh interval of 0.1–5 s, that is 0.2–10 Hz (default 1 s). If the device sees no data for more than one second while connected it sends `{"t":"getdata"}`.
 - Device events look like `{"t":"evt","k":"page","page":n,"src":"key|host|auto|config"}`, `{"t":"evt","k":"brightness","value":n}` and `{"t":"evt","k":"screen","on":true}`.
 - Stickers: `asset.begin` carries `{id,w,h,fmt,size}` (fmt 0 = RGB565, 1 = RGB565A8), `asset.data` carries 4096-byte chunks, `asset.end` carries `{id,crc}` as CRC32 hex; the device replies with the same CRC. The total bitmap must not exceed 65472 bytes.
 
@@ -84,7 +84,7 @@ The device resolves tokens by starting from the selected theme and overlaying an
 
 ## Host backend
 
-`host/` is a Go module (`passport-dash`) that builds to a single executable with the web UI embedded.
+`host/` is a Go module (`passport-dash`) that builds to a single executable with the web UI embedded. Runtime state lives in the per-user data directory (`state.json` plus sticker previews in `assets/`): `%AppData%\passport-dash` on Windows and `~/Library/Application Support/passport-dash` on macOS; `--dir` overrides it.
 
 | Package | Responsibility |
 | --- | --- |
@@ -146,7 +146,7 @@ Flags: `--port` (default 8765, automatically tries the next ports when not set e
 
 ## Verification
 
-- `./tools/validate.sh --static` runs repository checks, glyph coverage, C host tests (`tests/test_dash_core.c` and the BSP/baseline tests) and Python tool tests.
+- `./tools/validate.sh --static` runs repository checks, glyph coverage, C host tests (`tests/test_dash_core.c` and the BSP tests) and Python tool tests.
 - `cd host && go test ./...` runs host unit tests: protocol framing, configuration model, device message building, scenes, imaging, store and HTTP API handlers.
 - `./tools/validate.sh --firmware` or `./tools/validate.sh --all` builds the clean firmware, merges the image and verifies the layout. Flashing requires explicit approval; see the delivery notes in the task or pull request.
 

@@ -26,8 +26,9 @@ documents. Start with `git status --short --branch`.
    switch, stash, reset, or overwrite someone else's changes to obtain a clean
    starting point. If work overlaps or branch choice is ambiguous, resolve it
    with the user. Do not commit, push, or publish without authorization.
-3. Consult relevant demo branches and `docs/reference/README.md`. Extract the
-   needed patterns, not whole branches or their stale BSP/configuration. Apply
+3. Consult `docs/dashboard.md` and the existing `main/dash_*.c` and
+   `host/internal/` code for established patterns. Extract the needed patterns,
+   not whole modules or their assumptions. Apply
    the AI guide's mandatory UI redesign rule: derivative applications must have
    their own screens and interactions, never the current demo test menu, screens,
    or visual shell. Renaming or recoloring that shell is not a redesign. Reuse

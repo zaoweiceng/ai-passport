@@ -4,22 +4,18 @@ English | [简体中文](/.github/CONTRIBUTING.zh_CN.md)
 
 Thank you for contributing to FoloToy AI Passport — code, documentation,
 firmware, and feedback. This repository is the development baseline for
-open-source wearable AI hardware designed for AI agents. It is often forked for
-second development; the fork conventions are in
-[`docs/fork-guide.md`](/docs/fork-guide.md).
+open-source wearable AI hardware designed for AI agents.
 
 ## Before you start
 
 - Read [`AGENTS.md`](/AGENTS.md): it is the authoritative entry and index for the
   rules an AI agent should follow. It is not a replacement for this guide.
-- Read [`README.md`](/docs/README.md) for the hardware capability contract,
+- Read the [documentation index](/docs/README.md) for where everything lives,
   and the [AI Hardware Development Guide](/docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)
   for the complete hardware context.
 - Follow [`CODE_OF_CONDUCT.md`](/.github/CODE_OF_CONDUCT.md) when participating in the
   community. For ordinary usage questions, see [`SUPPORT.md`](/.github/SUPPORT.md).
 - Do not commit credentials, tokens, authorization files, or personal data.
-- The repository's `main` branch stays in sync with the upstream baseline; fork
-  users develop feature work in `feature/*` branches (see `docs/fork-guide.md`).
 
 ## Development and verification
 
@@ -39,13 +35,14 @@ idf.py flash monitor          # Optional incremental application flash
 idf.py fullclean              # Clear stale build state (never for user source changes)
 ```
 
-The current baseline includes a pure-logic test that runs without hardware:
+The dashboard core includes a pure-logic test that runs without hardware:
 
 ```bash
 cc -std=c11 -Wall -Wextra -Werror -Imain \
-  tests/test_ui_pixel_math.c main/ui_pixel_math.c \
-  -o /tmp/test_ui_pixel_math
-/tmp/test_ui_pixel_math
+  tests/test_dash_core.c main/dash_protocol.c main/dash_json.c \
+  main/dash_menu.c main/dash_model.c main/dash_state.c -lm \
+  -o /tmp/test_dash_core
+/tmp/test_dash_core
 ```
 
 The repository provides one validation entry point for local development and CI:
